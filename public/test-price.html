@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Data Attributes</title>
+</head>
+<body>
+
+<h1>Testing data-price attributes</h1>
+
+<input type="number" id="test-input" data-price="15000" data-name="Kopi Hitam" value="0">
+
+<script>
+    const input = document.getElementById('test-input');
+    const priceStr = input.getAttribute('data-price');
+    const price = priceStr ? parseInt(priceStr) : 0;
+    
+    console.log('priceStr:', priceStr);
+    console.log('price:', price);
+    console.log('typeof price:', typeof price);
+    console.log('isNaN(price):', isNaN(price));
+</script>
+
+</body>
+</html>

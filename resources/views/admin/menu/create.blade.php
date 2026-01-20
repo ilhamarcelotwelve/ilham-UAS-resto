@@ -1,0 +1,163 @@
+@extends('admin.layout')
+
+@section('title', 'Tambah Menu - Resto Ilham Admin')
+@section('page-title', '➕ Tambah Menu Baru')
+
+@section('content')
+<style>
+    .form-container {
+        max-width: 600px;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.3s;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #8B4513;
+        box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        flex: 1;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s;
+    }
+
+    .btn-submit {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .btn-submit:hover {
+        background-color: #218838;
+        transform: translateY(-2px);
+    }
+
+    .btn-cancel {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .btn-cancel:hover {
+        background-color: #5a6268;
+    }
+
+    .error-message {
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+</style>
+
+<div class="form-container">
+    <form method="POST" action="/admin/menu">
+        @csrf
+
+        <div class="form-group">
+            <label for="name">Nama Menu <span style="color: red;">*</span></label>
+            <input type="text" id="name" name="name" required placeholder="Contoh: Cappuccino" value="{{ old('name') }}">
+            @error('name')
+                <div class="error-message">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="category">Kategori <span style="color: red;">*</span></label>
+            <select id="category" name="category" required>
+                <option value="">Pilih Kategori</option>
+                <option value="Kopi" {{ old('category') == 'Kopi' ? 'selected' : '' }}>Kopi</option>
+                <option value="Minuman Dingin" {{ old('category') == 'Minuman Dingin' ? 'selected' : '' }}>Minuman Dingin</option>
+                <option value="Makanan" {{ old('category') == 'Makanan' ? 'selected' : '' }}>Makanan</option>
+            </select>
+            @error('category')
+                <div class="error-message">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="description">Deskripsi</label>
+            <textarea id="description" name="description" placeholder="Masukkan deskripsi menu...">{{ old('description') }}</textarea>
+            @error('description')
+                <div class="error-message">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="price">Harga (Rp) <span style="color: red;">*</span></label>
+                <input type="number" id="price" name="price" required min="0" placeholder="25000" value="{{ old('price') }}">
+                @error('price')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="stok">Stok <span style="color: red;">*</span></label>
+                <input type="number" id="stok" name="stok" required min="0" placeholder="50" value="{{ old('stok') }}">
+                @error('stok')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">💾 Simpan Menu</button>
+            <a href="/admin/menu" class="btn-cancel">← Kembali</a>
+        </div>
+    </form>
+</div>
+
+@endsection
